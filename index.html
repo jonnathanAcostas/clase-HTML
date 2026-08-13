@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mapa Mental - Diseño y Arquitectura de Software</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- Fondo con degradados -->
+  <div class="bg-mesh"></div>
+
+  <!-- Lienzo SVG Principal (ocupa toda la pantalla) -->
+  <svg id="mindmap-svg">
+    <g id="viewport-group">
+      <g id="links-group"></g>
+      <g id="nodes-group"></g>
+    </g>
+  </svg>
+
+  <!-- Botones Flotantes: Zoom + PDF -->
+  <div class="fab-group">
+    <button class="fab-btn fab-pdf" id="btn-download-pdf" title="Descargar PDF">
+      <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+        <polyline points="7 10 12 15 17 10"></polyline>
+        <line x1="12" y1="15" x2="12" y2="3"></line>
+      </svg>
+      PDF
+    </button>
+    <button class="fab-btn fab-zoom" id="zoom-in" title="Acercar">
+      <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="11" y1="8" x2="11" y2="14"></line><line x1="8" y1="11" x2="14" y2="11"></line></svg>
+    </button>
+    <button class="fab-btn fab-zoom" id="zoom-out" title="Alejar">
+      <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="8" y1="11" x2="14" y2="11"></line></svg>
+    </button>
+    <button class="fab-btn fab-zoom" id="zoom-reset" title="Centrar vista">
+      <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path><path d="M3 3v5h5"></path></svg>
+    </button>
+  </div>
+
+  <!-- Panel Lateral Drawer (detalle al hacer clic en nodo) -->
+  <aside class="detail-drawer" id="detail-drawer">
+    <div class="drawer-header">
+      <div>
+        <span class="drawer-category-tag" id="drawer-category"></span>
+        <h2 class="drawer-title" id="drawer-title"></h2>
+      </div>
+      <button class="close-btn" id="close-drawer">✕</button>
+    </div>
+    <div class="drawer-body">
+      <div class="detail-section">
+        <span class="section-label">📌 ¿De qué trata?</span>
+        <div class="concept-card" id="drawer-deque-trata"></div>
+      </div>
+      <div class="detail-section">
+        <span class="section-label">🎯 ¿Para qué sirve?</span>
+        <div class="purpose-card" id="drawer-paraque-sirve"></div>
+      </div>
+      <div class="detail-section" id="desc-section">
+        <span class="section-label">💡 Resumen y Contexto</span>
+        <p class="description-text" id="drawer-description"></p>
+      </div>
+      <div class="detail-section">
+        <span class="section-label">⚡ Puntos Clave</span>
+        <ul class="key-points-list" id="drawer-keypoints"></ul>
+      </div>
+      <div class="detail-section" id="example-section">
+        <span class="section-label">💻 Ejemplo Práctico</span>
+        <div class="example-box" id="drawer-example"></div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Vista oculta para impresión PDF -->
+  <div id="print-view">
+    <!-- Se genera dinámicamente al hacer clic en PDF -->
+  </div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
